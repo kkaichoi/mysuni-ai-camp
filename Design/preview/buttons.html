@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><title>Buttons — Wanted DS</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin:0; background: var(--bg-alternative); }
+  body { font-family: var(--font-sans); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 40px 96px; }
+  .eyebrow { font: var(--type-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-alternative); margin: 0 0 8px; }
+  h1 { font: 700 40px/1.2 var(--font-display); letter-spacing: -0.025em; margin: 0 0 8px; color: var(--fg-primary); }
+  .lede { font: var(--type-body-lg); color: var(--fg-alternative); max-width: 720px; margin: 0 0 48px; }
+  section { background: var(--bg-elevated); border: 1px solid var(--line-normal); border-radius: var(--radius-20); padding: 32px; margin-bottom: 24px; }
+  section h2 { font: var(--type-h3); color: var(--fg-primary); margin: 0 0 4px; }
+  section .sub { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0 0 24px; }
+  .grid { display: grid; grid-template-columns: 120px repeat(4, 1fr); gap: 16px; align-items: center; }
+  .hd { font: var(--type-label); color: var(--fg-alternative); padding-bottom: 8px; border-bottom: 1px solid var(--line-alternative); }
+  .role { font: var(--type-label-lg); color: var(--fg-neutral); }
+
+  /* ===== buttons ===== */
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap: 6px; border: 0; cursor: pointer;
+    font-family: var(--font-sans); font-weight: 600; letter-spacing: 0.006em;
+    transition: background var(--duration-fast) var(--ease-standard), color var(--duration-fast) var(--ease-standard); }
+  .btn.lg { font-size: 16px; padding: 14px 20px; border-radius: 12px; }
+  .btn.md { font-size: 14px; padding: 10px 16px; border-radius: 8px; }
+  .btn.sm { font-size: 13px; padding: 6px 12px; border-radius: 8px; }
+
+  .btn.primary { background: #0066FF; color: #fff; }
+  .btn.primary:hover { background: #005EEB; }
+  .btn.primary:active { background: #0046B2; }
+  .btn.primary:disabled { background: #C2DBFE; color: #fff; cursor: not-allowed; }
+
+  .btn.secondary { background: #17171A; color: #fff; }
+  .btn.secondary:hover { background: #2E2F33; }
+  .btn.secondary:active { background: #505258; }
+
+  .btn.assistive { background: #F4F4F5; color: #17171A; }
+  .btn.assistive:hover { background: #EFEFF0; }
+
+  .btn.outline { background: transparent; color: #17171A; box-shadow: inset 0 0 0 1px rgba(112,115,124,0.32); }
+  .btn.outline:hover { background: rgba(112,115,124,0.06); }
+
+  .btn.text { background: transparent; color: #0066FF; padding-left: 4px; padding-right: 4px; }
+  .btn.text:hover { color: #0046B2; text-decoration: underline; text-underline-offset: 3px; }
+
+  .btn.danger { background: #FF4242; color: #fff; }
+  .btn.danger:hover { background: #E53535; }
+
+  .btn .ic { width: 16px; height: 16px; }
+  .btn.lg .ic { width: 18px; height: 18px; }
+
+  /* ===== chips ===== */
+  .chips { display:flex; gap: 8px; flex-wrap: wrap; }
+  .chip { display: inline-flex; align-items:center; gap: 6px;
+    padding: 6px 12px; border-radius: 9999px; font: var(--type-label-lg);
+    background: var(--bg-subtle); color: var(--fg-normal); border: 1px solid var(--line-alternative);
+    cursor: pointer; transition: all 150ms; }
+  .chip:hover { background: #EFEFF0; }
+  .chip.selected { background: #17171A; color: #fff; border-color: #17171A; }
+  .chip.outline { background: #fff; border: 1px solid rgba(112,115,124,0.32); }
+  .chip.remove::after { content: "×"; color: var(--fg-alternative); margin-left: 2px; font-size: 15px; line-height: 1; }
+
+  /* ===== segmented ===== */
+  .seg { display: inline-flex; padding: 4px; background: #F4F4F5; border-radius: 12px; }
+  .seg button { border: 0; background: transparent; padding: 8px 16px; border-radius: 8px; font: var(--type-label-lg); color: var(--fg-alternative); cursor: pointer; }
+  .seg button.on { background: #fff; color: var(--fg-primary); box-shadow: 0 1px 2px rgba(23,23,23,0.08); }
+
+  /* icon button */
+  .icon-btn { width: 40px; height: 40px; border-radius: 9999px; background: #F4F4F5; border: 0; display:inline-flex; align-items:center; justify-content:center; color: var(--fg-primary); cursor: pointer; }
+  .icon-btn:hover { background: #EFEFF0; }
+  .icon-btn img { width: 20px; height: 20px; }
+</style>
+</head>
+<body class="wds">
+<div class="wrap">
+<p class="eyebrow">Components · Action</p>
+<h1>Buttons &amp; chips</h1>
+<p class="lede">One primary blue, one near-black secondary, one gray assistive. Three sizes. Chips go round. Icon buttons go circular.</p>
+
+<section>
+<h2>Buttons — roles &amp; sizes</h2>
+<p class="sub">Hover darkens ~6%, pressed another step. No scale animation, no glow.</p>
+<div class="grid">
+  <div class="hd"></div><div class="hd">Large</div><div class="hd">Medium</div><div class="hd">Small</div><div class="hd">Disabled</div>
+
+  <div class="role">Primary</div>
+  <div><button class="btn primary lg">Apply now</button></div>
+  <div><button class="btn primary md">Apply now</button></div>
+  <div><button class="btn primary sm">Apply</button></div>
+  <div><button class="btn primary md" disabled>Apply</button></div>
+
+  <div class="role">Secondary</div>
+  <div><button class="btn secondary lg">Save job</button></div>
+  <div><button class="btn secondary md">Save job</button></div>
+  <div><button class="btn secondary sm">Save</button></div>
+  <div><button class="btn secondary md" style="opacity:.4;pointer-events:none">Save</button></div>
+
+  <div class="role">Assistive</div>
+  <div><button class="btn assistive lg">Not interested</button></div>
+  <div><button class="btn assistive md">Not interested</button></div>
+  <div><button class="btn assistive sm">Dismiss</button></div>
+  <div><button class="btn assistive md" style="color:#C2C4C8;pointer-events:none">Dismiss</button></div>
+
+  <div class="role">Outline</div>
+  <div><button class="btn outline lg">Learn more</button></div>
+  <div><button class="btn outline md">Learn more</button></div>
+  <div><button class="btn outline sm">Learn</button></div>
+  <div><button class="btn outline md" style="opacity:.4;pointer-events:none">Learn</button></div>
+
+  <div class="role">Text</div>
+  <div><button class="btn text lg">View 24 more</button></div>
+  <div><button class="btn text md">View 24 more</button></div>
+  <div><button class="btn text sm">View more</button></div>
+  <div><button class="btn text md" style="color:#C2DBFE;pointer-events:none">View</button></div>
+
+  <div class="role">Danger</div>
+  <div><button class="btn danger lg">Delete account</button></div>
+  <div><button class="btn danger md">Delete</button></div>
+  <div><button class="btn danger sm">Delete</button></div>
+  <div></div>
+</div>
+</section>
+
+<section>
+<h2>With icon</h2>
+<p class="sub">Icons sit on the leading edge at 16/18px, same color as the label.</p>
+<div style="display:flex; gap:12px; flex-wrap:wrap;">
+  <button class="btn primary lg"><img class="ic" src="../assets/icons/sparkle.svg" style="filter: invert(1) brightness(2)"/> Ask Wanted Agent</button>
+  <button class="btn secondary md"><img class="ic" src="../assets/icons/bookmark.svg" style="filter: invert(1) brightness(2)"/> Save job</button>
+  <button class="btn assistive md"><img class="ic" src="../assets/icons/share.svg"/> Share</button>
+  <button class="btn outline md"><img class="ic" src="../assets/icons/download.svg"/> Download CV</button>
+  <button class="btn text md">Next step <img class="ic" src="../assets/icons/external-link.svg"/></button>
+</div>
+</section>
+
+<section>
+<h2>Chips</h2>
+<p class="sub">Full-round, selectable. Used for filters and skills.</p>
+<div class="chips">
+  <button class="chip">Product Designer</button>
+  <button class="chip selected">Full-time</button>
+  <button class="chip">Remote</button>
+  <button class="chip">Seoul</button>
+  <button class="chip selected">3–5 yrs</button>
+  <button class="chip outline">+ Add filter</button>
+  <button class="chip remove">Figma</button>
+  <button class="chip remove">Design systems</button>
+</div>
+</section>
+
+<section>
+<h2>Segmented &amp; icon buttons</h2>
+<p class="sub">Segmented controls swap views; icon buttons are for utility actions.</p>
+<div style="display:flex; gap:16px; align-items:center; flex-wrap:wrap;">
+  <div class="seg"><button class="on">Jobs</button><button>Companies</button><button>People</button></div>
+  <div class="seg"><button class="on">Recommend</button><button>Latest</button><button>Nearby</button></div>
+  <button class="icon-btn" aria-label="Save"><img src="../assets/icons/bookmark.svg"/></button>
+  <button class="icon-btn" aria-label="Share"><img src="../assets/icons/share.svg"/></button>
+  <button class="icon-btn" aria-label="More"><img src="../assets/icons/setting.svg"/></button>
+</div>
+</section>
+</div>
+</body>
+</html>

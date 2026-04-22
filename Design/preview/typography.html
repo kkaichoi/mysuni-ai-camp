@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><title>Typography — Wanted DS</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; background: var(--bg-alternative); }
+  body { font-family: var(--font-sans); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+  .eyebrow { font: var(--type-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-alternative); margin: 0 0 8px; }
+  h1.page { font: 700 40px/1.2 var(--font-display); letter-spacing: -0.025em; margin: 0 0 8px; color: var(--fg-primary); }
+  .lede { font: var(--type-body-lg); color: var(--fg-alternative); max-width: 720px; margin: 0 0 48px; }
+  section { background: var(--bg-elevated); border: 1px solid var(--line-normal); border-radius: var(--radius-20); padding: 32px; margin-bottom: 24px; }
+  section h2 { font: var(--type-h3); color: var(--fg-primary); margin: 0 0 4px; }
+  section .sub { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0 0 24px; }
+  .row { display: grid; grid-template-columns: 160px 1fr 140px; gap: 24px; align-items: baseline; padding: 14px 0; border-top: 1px solid var(--line-alternative); }
+  .row:first-of-type { border-top: 0; }
+  .role { font: var(--type-label-lg); color: var(--fg-neutral); }
+  .spec { font: var(--type-code-sm); color: var(--fg-alternative); text-align: right; }
+  .sample { color: var(--fg-primary); }
+  .d1 { font: 700 72px/1.1 var(--font-display); letter-spacing: -0.027em; }
+  .d2 { font: 700 56px/1.15 var(--font-display); letter-spacing: -0.025em; }
+  .d3 { font: 700 48px/1.2 var(--font-display); letter-spacing: -0.024em; }
+  .h1 { font: var(--type-h1); letter-spacing: -0.027em; }
+  .h2 { font: var(--type-h2); letter-spacing: -0.024em; }
+  .h3 { font: var(--type-h3); letter-spacing: -0.020em; }
+  .h4 { font: var(--type-h4); }
+  .h5 { font: var(--type-h5); }
+  .bl { font: var(--type-body-lg); }
+  .b  { font: var(--type-body); }
+  .bs { font: var(--type-body-sm); }
+  .bx { font: var(--type-body-xs); }
+  .lblLG { font: var(--type-label-lg); }
+  .lbl { font: var(--type-label); }
+  .cap { font: var(--type-caption); }
+  .mn { font: var(--type-code); }
+
+  .fams { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+  .fam { background: var(--bg-elevated); border: 1px solid var(--line-normal); border-radius: var(--radius-20); padding: 28px; }
+  .fam .big { font-size: 64px; line-height: 1; margin: 12px 0; color: var(--fg-primary); }
+  .fam.display .big { font-family: var(--font-display); font-weight: 700; letter-spacing: -0.027em; }
+  .fam.body .big { font-family: var(--font-sans); font-weight: 500; }
+  .fam .name { font: var(--type-h4); color: var(--fg-primary); margin: 0; }
+  .fam .meta { font: var(--type-caption); color: var(--fg-alternative); margin-top: 4px; }
+  .weights { display:flex; gap: 16px; margin-top: 16px; flex-wrap: wrap; color: var(--fg-normal); }
+  .weights span { font-family: inherit; font-size: 16px; }
+  .fam.display .weights span { font-family: var(--font-display); }
+  .fam.body .weights span { font-family: var(--font-sans); }
+</style>
+</head>
+<body class="wds">
+<div class="wrap">
+<p class="eyebrow">Foundation · Type</p>
+<h1 class="page">Typography</h1>
+<p class="lede">Wanted Sans sets the voice on display; Pretendard JP does the work on body. Tight tracking on display, open tracking on body. Two weights do 95% of the job.</p>
+
+<div class="fams">
+  <div class="fam display">
+    <p class="name">Wanted Sans</p>
+    <p class="meta">Display / logotype · falling back to system display</p>
+    <div class="big">Aa 한글</div>
+    <div class="weights">
+      <span style="font-weight:400">Regular</span>
+      <span style="font-weight:500">Medium</span>
+      <span style="font-weight:600">SemiBold</span>
+      <span style="font-weight:700">Bold</span>
+      <span style="font-weight:800">ExtraBold</span>
+    </div>
+  </div>
+  <div class="fam body">
+    <p class="name">Pretendard JP</p>
+    <p class="meta">Body / UI · loaded via CDN</p>
+    <div class="big">Aa 한글</div>
+    <div class="weights">
+      <span style="font-weight:400">Regular</span>
+      <span style="font-weight:500">Medium</span>
+      <span style="font-weight:600">SemiBold</span>
+      <span style="font-weight:700">Bold</span>
+    </div>
+  </div>
+</div>
+
+<section>
+<h2>Display</h2>
+<p class="sub">Hero moments, product launches, sub-brand intros. Always Wanted Sans Bold, negative tracking.</p>
+<div class="row"><div class="role">display-1</div><div class="sample d1">지금, 더 나은 커리어</div><div class="spec">72 / 1.1 · 700</div></div>
+<div class="row"><div class="role">display-2</div><div class="sample d2">Make tomorrow, today.</div><div class="spec">56 / 1.15 · 700</div></div>
+<div class="row"><div class="role">display-3</div><div class="sample d3">함께 성장하는 커리어</div><div class="spec">48 / 1.2 · 700</div></div>
+</section>
+
+<section>
+<h2>Heading</h2>
+<p class="sub">Section titles inside product surfaces. Pretendard Bold, tracking eases as size decreases.</p>
+<div class="row"><div class="role">h1</div><div class="sample h1">A job that fits your life</div><div class="spec">36 / 1.34 · 700</div></div>
+<div class="row"><div class="role">h2</div><div class="sample h2">오늘의 추천 포지션</div><div class="spec">28 / 1.36 · 700</div></div>
+<div class="row"><div class="role">h3</div><div class="sample h3">프로덕트 디자이너</div><div class="spec">24 / 1.42 · 700</div></div>
+<div class="row"><div class="role">h4</div><div class="sample h4">회사 소개</div><div class="spec">20 / 1.45 · 700</div></div>
+<div class="row"><div class="role">h5</div><div class="sample h5">팀 컬처</div><div class="spec">17 / 1.47 · 600</div></div>
+</section>
+
+<section>
+<h2>Body &amp; label</h2>
+<p class="sub">Medium is the standard weight. Regular reads too thin at small sizes in Korean.</p>
+<div class="row"><div class="role">body-lg</div><div class="sample bl">완전히 새로운 커리어 플랫폼이 시작됩니다.</div><div class="spec">17 / 1.5 · 500</div></div>
+<div class="row"><div class="role">body</div><div class="sample b">Find the role that matches how you actually work.</div><div class="spec">16 / 1.5 · 500</div></div>
+<div class="row"><div class="role">body-sm</div><div class="sample bs">원티드는 지원부터 합격까지 함께합니다.</div><div class="spec">14 / 1.5 · 500</div></div>
+<div class="row"><div class="role">body-xs</div><div class="sample bx">2025년 2월 업데이트 기준</div><div class="spec">13 / 1.46 · 500</div></div>
+<div class="row"><div class="role">label-lg</div><div class="sample lblLG">Save job · 지원하기</div><div class="spec">14 / 1.42 · 600</div></div>
+<div class="row"><div class="role">label</div><div class="sample lbl">NEW · HOT · AI</div><div class="spec">12 / 1.33 · 600</div></div>
+<div class="row"><div class="role">caption</div><div class="sample cap">연봉 6,000만원 · 경력 3년 이상</div><div class="spec">12 / 1.33 · 500</div></div>
+<div class="row"><div class="role">code</div><div class="sample mn">color-primary: #0066FF;</div><div class="spec">14 / 1.45 · 500</div></div>
+</section>
+
+</div>
+</body>
+</html>

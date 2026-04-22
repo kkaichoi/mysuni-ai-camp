@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><title>Cards — Wanted DS</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin:0; background: var(--bg-alternative); }
+  body { font-family: var(--font-sans); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+  .eyebrow { font: var(--type-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-alternative); margin: 0 0 8px; }
+  h1 { font: 700 40px/1.2 var(--font-display); letter-spacing: -0.025em; margin: 0 0 8px; color: var(--fg-primary); }
+  .lede { font: var(--type-body-lg); color: var(--fg-alternative); max-width: 720px; margin: 0 0 48px; }
+  section { background: var(--bg-elevated); border: 1px solid var(--line-normal); border-radius: var(--radius-20); padding: 32px; margin-bottom: 24px; }
+  section h2 { font: var(--type-h3); color: var(--fg-primary); margin: 0 0 4px; }
+  section .sub { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0 0 24px; }
+
+  /* ---- Job card ---- */
+  .job-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .job {
+    background: #fff; border-radius: 16px; overflow: hidden;
+    border: 1px solid var(--line-normal);
+    transition: transform 180ms var(--ease-standard), box-shadow 180ms var(--ease-standard);
+    cursor: pointer; position: relative;
+  }
+  .job:hover { transform: translateY(-2px); box-shadow: var(--shadow-emphasize); }
+  .job .thumb { aspect-ratio: 1.6/1; background: linear-gradient(135deg, #3b3b42, #17171A); position: relative; color:#fff; display:flex; align-items:flex-end; padding: 16px; }
+  .job .thumb.a { background: linear-gradient(135deg, #8A78FF, #4F3FC8); }
+  .job .thumb.b { background: linear-gradient(135deg, #FFCF60, #FF8855); }
+  .job .thumb.c { background: linear-gradient(135deg, #0066FF, #003FA3); }
+  .job .thumb.d { background: linear-gradient(135deg, #00BF80, #008855); }
+  .job .thumb.e { background: linear-gradient(135deg, #2E2F33, #505258); }
+  .job .thumb.f { background: linear-gradient(135deg, #FF4A88, #9747FF); }
+  .job .thumb .brand { font: 700 22px/1 var(--font-display); letter-spacing: -0.02em; }
+  .job .bookmark { position:absolute; top: 12px; right: 12px; width: 32px; height: 32px; border-radius: 9999px; background: rgba(0,0,0,0.30); color: #fff; display:flex; align-items:center; justify-content:center; backdrop-filter: blur(4px);}
+  .job .bookmark img { width: 18px; height: 18px; }
+  .job .body { padding: 16px 18px 18px; }
+  .job .title { font: var(--type-h5); color: var(--fg-primary); margin: 0 0 6px; }
+  .job .co    { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0 0 10px; }
+  .job .meta  { display:flex; gap: 10px; font: var(--type-caption); color: var(--fg-neutral); }
+  .job .meta .dot { color: var(--fg-assistive); }
+  .job .pay { margin-top: 10px; font: var(--type-label-lg); color: var(--fg-primary); }
+  .job .badges { display:flex; gap:6px; margin-top: 12px; flex-wrap:wrap; }
+
+  /* ---- Badges ---- */
+  .badge { display:inline-flex; align-items:center; gap: 4px; padding: 3px 8px; border-radius: 4px; font: var(--type-label); }
+  .badge.hot { background: rgba(255,66,66,0.12); color: #CC2222; }
+  .badge.new { background: #17171A; color: #fff; }
+  .badge.ai  { background: #F0ECFE; color: #6541F2; }
+  .badge.rem { background: #EAF2FE; color: #0046B2; }
+  .badge.fee { background: rgba(0,191,64,0.12); color: #007826; }
+  .badge.urg { background: #FF4242; color: #fff; }
+
+  /* ---- Company card ---- */
+  .co-card { background: #fff; border: 1px solid var(--line-normal); border-radius: 20px; padding: 24px; display:flex; gap: 20px; align-items: center; }
+  .co-card .logo { width: 72px; height: 72px; border-radius: 20px; background: linear-gradient(135deg, #0066FF, #0046B2); color: #fff; display:flex; align-items:center; justify-content:center; font: 700 26px/1 var(--font-display); }
+  .co-card .info { flex: 1; }
+  .co-card .info h3 { font: var(--type-h4); color: var(--fg-primary); margin: 0 0 4px;}
+  .co-card .info p  { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0; }
+  .co-card .stats { display:flex; gap: 24px; font: var(--type-caption); color: var(--fg-neutral); margin-top: 10px;}
+  .co-card .stats b { display:block; color: var(--fg-primary); font: var(--type-h5); }
+
+  /* ---- Avatars ---- */
+  .avatars { display:flex; gap: 12px; align-items: flex-end; }
+  .av { border-radius: 9999px; display:flex; align-items:center; justify-content:center; color:#fff; font-weight:600; }
+  .av.s { width:24px; height:24px; font-size:10px; }
+  .av.m { width:40px; height:40px; font-size:15px; }
+  .av.l { width:56px; height:56px; font-size:20px; }
+  .av.xl{ width:72px; height:72px; font-size:26px; }
+  .av-stack { display:flex; }
+  .av-stack .av { border: 2px solid #fff; margin-left: -10px; }
+  .av-stack .av:first-child { margin-left: 0; }
+  .av.presence { position: relative; }
+  .av.presence::after { content:""; position:absolute; right: 0; bottom: 0; width: 12px; height: 12px; border-radius: 9999px; background: #00BF40; border: 2px solid #fff; }
+
+  /* ---- Toast ---- */
+  .toast { background: #17171A; color: #fff; border-radius: 12px; padding: 14px 18px; display:inline-flex; align-items:center; gap: 10px; font: var(--type-body-sm); box-shadow: var(--shadow-overlay); }
+  .toast.ok { background: #00BF40; }
+  .toast.err { background: #FF4242; }
+  .toast img { width: 20px; height: 20px; filter: invert(1) brightness(2); }
+
+  /* ---- Banner ---- */
+  .banner { display:flex; gap: 12px; padding: 16px 20px; border-radius: 12px; align-items:flex-start; }
+  .banner.info { background: #EAF2FE; color: #0046B2; }
+  .banner.warn { background: rgba(255,122,0,0.10); color: #C85200; }
+  .banner.ai   { background: #F0ECFE; color: #4F31B8; }
+  .banner .c { flex: 1; }
+  .banner h4 { margin:0 0 2px; font: var(--type-label-lg); color: inherit; }
+  .banner p  { margin:0; font: var(--type-body-sm); color: inherit; opacity: 0.8; }
+  .banner img { width: 22px; height: 22px; margin-top:1px; }
+</style>
+</head>
+<body class="wds">
+<div class="wrap">
+<p class="eyebrow">Components · Surface</p>
+<h1>Cards, badges &amp; avatars</h1>
+<p class="lede">Job cards are the atom. Company cards, status badges, avatars, banners and toasts fall out of the same system — hairline borders, 16px radius, sparing color.</p>
+
+<section>
+<h2>Job card</h2>
+<p class="sub">Recommendation grid. Hover lifts 2px; primary action is the whole tile.</p>
+<div class="job-grid">
+  <article class="job">
+    <div class="thumb a"><div class="brand">Toss</div><div class="bookmark"><img src="../assets/icons/bookmark-fill.svg"/></div></div>
+    <div class="body">
+      <h3 class="title">Senior Product Designer</h3>
+      <p class="co">토스 · Toss · 금융</p>
+      <div class="meta"><span>서울 강남</span><span class="dot">·</span><span>경력 5+년</span></div>
+      <div class="pay">연봉 8,000 ~ 1억 2,000</div>
+      <div class="badges"><span class="badge hot">HOT</span><span class="badge ai">AI 매칭</span><span class="badge fee">합격시 50만원</span></div>
+    </div>
+  </article>
+  <article class="job">
+    <div class="thumb b"><div class="brand">Kurly</div><div class="bookmark"><img src="../assets/icons/bookmark.svg"/></div></div>
+    <div class="body">
+      <h3 class="title">Product Design Lead</h3>
+      <p class="co">컬리 · Kurly · 커머스</p>
+      <div class="meta"><span>서울 성수</span><span class="dot">·</span><span>경력 7+년</span></div>
+      <div class="pay">협의</div>
+      <div class="badges"><span class="badge new">NEW</span><span class="badge rem">Remote OK</span></div>
+    </div>
+  </article>
+  <article class="job">
+    <div class="thumb c"><div class="brand">Naver</div><div class="bookmark"><img src="../assets/icons/bookmark.svg"/></div></div>
+    <div class="body">
+      <h3 class="title">UX Researcher (AI)</h3>
+      <p class="co">네이버 · Naver · IT</p>
+      <div class="meta"><span>판교</span><span class="dot">·</span><span>경력 3+년</span></div>
+      <div class="pay">연봉 7,500 ~ 1억</div>
+      <div class="badges"><span class="badge urg">마감 2일</span></div>
+    </div>
+  </article>
+  <article class="job">
+    <div class="thumb d"><div class="brand">Market Kurly</div><div class="bookmark"><img src="../assets/icons/bookmark.svg"/></div></div>
+    <div class="body">
+      <h3 class="title">Motion &amp; Brand Designer</h3>
+      <p class="co">마켓컬리 · 크리에이티브</p>
+      <div class="meta"><span>서울 성수</span><span class="dot">·</span><span>경력 2~4년</span></div>
+      <div class="pay">연봉 5,500 ~ 7,200</div>
+      <div class="badges"><span class="badge ai">AI 매칭</span></div>
+    </div>
+  </article>
+  <article class="job">
+    <div class="thumb e"><div class="brand">Riot</div><div class="bookmark"><img src="../assets/icons/bookmark-fill.svg"/></div></div>
+    <div class="body">
+      <h3 class="title">Gameplay UI Designer</h3>
+      <p class="co">라이엇게임즈 · 게임</p>
+      <div class="meta"><span>서울 광화문</span><span class="dot">·</span><span>경력 4+년</span></div>
+      <div class="pay">연봉 9,000 ~ 1억 3,000</div>
+      <div class="badges"><span class="badge fee">합격시 80만원</span></div>
+    </div>
+  </article>
+  <article class="job">
+    <div class="thumb f"><div class="brand">Coupang</div><div class="bookmark"><img src="../assets/icons/bookmark.svg"/></div></div>
+    <div class="body">
+      <h3 class="title">Design System Engineer</h3>
+      <p class="co">쿠팡 · Coupang · 커머스</p>
+      <div class="meta"><span>서울 송파</span><span class="dot">·</span><span>경력 3+년</span></div>
+      <div class="pay">협의</div>
+      <div class="badges"><span class="badge new">NEW</span><span class="badge rem">Remote OK</span></div>
+    </div>
+  </article>
+</div>
+</section>
+
+<section>
+<h2>Company card</h2>
+<div class="co-card">
+  <div class="logo">T</div>
+  <div class="info">
+    <h3>Toss · 비바리퍼블리카</h3>
+    <p>"금융의 모든 것을 쉽고 간편하게." — 소비자 금융, 결제, 증권, 은행까지 아우르는 핀테크 그룹</p>
+    <div class="stats">
+      <div><b>1,840</b>명 규모</div>
+      <div><b>142</b>개 포지션 채용중</div>
+      <div><b>4.6</b> / 5 · 재직자 만족도</div>
+    </div>
+  </div>
+  <button style="background:#0066FF;color:#fff;border:0;padding:12px 20px;border-radius:12px;font:var(--type-label-lg);cursor:pointer;">+ Follow</button>
+</div>
+</section>
+
+<section>
+<h2>Badges &amp; tags</h2>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:24px;">
+  <span class="badge new">NEW</span>
+  <span class="badge hot">HOT</span>
+  <span class="badge ai">AI 매칭</span>
+  <span class="badge rem">Remote</span>
+  <span class="badge fee">합격시 100만원</span>
+  <span class="badge urg">마감임박</span>
+</div>
+<div class="avatars">
+  <div class="av s" style="background:#0066FF">한</div>
+  <div class="av m" style="background:#9747FF">MJ</div>
+  <div class="av l presence" style="background:#17171A">SY</div>
+  <div class="av xl" style="background:linear-gradient(135deg,#FF7A00,#FF4242)">원</div>
+  <div class="av-stack" style="margin-left: 24px;">
+    <div class="av m" style="background:#00BF40">AH</div>
+    <div class="av m" style="background:#0098B2">BK</div>
+    <div class="av m" style="background:#FF7A00">CH</div>
+    <div class="av m" style="background:#505258;color:#fff">+5</div>
+  </div>
+</div>
+</section>
+
+<section>
+<h2>Toasts &amp; banners</h2>
+<div style="display:flex; flex-direction:column; gap:12px; align-items:flex-start; margin-bottom: 24px;">
+  <div class="toast"><img src="../assets/icons/circle-check.svg"/> Resume saved.</div>
+  <div class="toast ok"><img src="../assets/icons/circle-check.svg"/> 지원이 완료되었습니다.</div>
+  <div class="toast err"><img src="../assets/icons/circle-exclamation.svg"/> Network error — retry in a few seconds.</div>
+</div>
+
+<div style="display:flex; flex-direction:column; gap: 12px;">
+  <div class="banner info">
+    <img src="../assets/icons/circle-info.svg"/>
+    <div class="c">
+      <h4>Resume visibility is Public</h4>
+      <p>14 companies viewed your profile this week. Flip to Private in Settings to pause recruiter reach.</p>
+    </div>
+  </div>
+  <div class="banner ai">
+    <img src="../assets/icons/sparkle.svg"/>
+    <div class="c">
+      <h4>Wanted Agent found 3 strong matches</h4>
+      <p>Based on your stack, 3 jobs closed at &gt;85% match in the last 24 hours. Want a summary email?</p>
+    </div>
+  </div>
+  <div class="banner warn">
+    <img src="../assets/icons/circle-exclamation.svg"/>
+    <div class="c">
+      <h4>2 applications expiring soon</h4>
+      <p>Toss · Senior Product Designer, Kurly · Design Lead — finish your answer within 48 hours.</p>
+    </div>
+  </div>
+</div>
+</section>
+
+</div>
+</body>
+</html>

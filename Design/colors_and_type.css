@@ -1,0 +1,222 @@
+/* ============================================================
+   Wanted Design System — tokens
+   Extracted from the Wanted Design System (Community) Figma file
+   ============================================================ */
+
+/* -- Pretendard (self-hostable Korean sans; closest open match to Pretendard JP) -- */
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css');
+
+:root {
+  /* ------------------------------------------------------------
+     Typography families
+     ------------------------------------------------------------ */
+  --font-sans: "Pretendard Variable", Pretendard, "Pretendard JP",
+               -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
+               "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-display: "Wanted Sans Variable", "Wanted Sans",
+                  "Pretendard Variable", Pretendard, sans-serif;
+  --font-mono: "SF Mono", "JetBrains Mono", ui-monospace, "Roboto Mono",
+               Menlo, Consolas, monospace;
+
+  /* ------------------------------------------------------------
+     Color — atomic palette
+     ------------------------------------------------------------ */
+  /* Neutral grays */
+  --color-static-black:        #000000;
+  --color-static-white:        #FFFFFF;
+  --color-coolneutral-99:      #FAFAFA;
+  --color-coolneutral-98:      #F7F7F8;
+  --color-coolneutral-96:      #F4F4F5;
+  --color-coolneutral-94:      #EFEFF0;
+  --color-coolneutral-90:      #DBDCDF;
+  --color-coolneutral-80:      #C2C4C8;
+  --color-coolneutral-70:      #AEB0B6;
+  --color-coolneutral-60:      #989BA2;
+  --color-coolneutral-50:      #878A93;
+  --color-coolneutral-45:      #70737C; /* signature "wanted gray" */
+  --color-coolneutral-35:      #505258;
+  --color-coolneutral-25:      #37383C;
+  --color-coolneutral-20:      #2E2F33;
+  --color-coolneutral-15:      #1B1C1E;
+  --color-coolneutral-10:      #17171A;
+
+  /* Primary — Wanted Blue */
+  --color-blue-50:             #EAF2FE;
+  --color-blue-40:             #C2DBFE;
+  --color-blue-30:             #3385FF;
+  --color-blue-primary:        #0066FF;
+  --color-blue-60:             #005EEB;
+  --color-blue-70:             #0046B2;
+
+  /* Accents */
+  --color-purple:              #9747FF;
+  --color-purple-soft:         #F0ECFE;
+  --color-violet:              #6541F2;
+  --color-teal:                #0098B2;
+  --color-green:               #00BF40;
+  --color-red:                 #FF4242;
+  --color-red-bg:              #FEEBEB;
+  --color-orange:              #FF7A00;
+  --color-yellow:              #FFC700;
+
+  /* ------------------------------------------------------------
+     Color — semantic (Light)
+     ------------------------------------------------------------ */
+  /* Foreground (text & icon) */
+  --fg-primary:        var(--color-static-black);      /* headings, emphasis */
+  --fg-normal:         var(--color-coolneutral-10);    /* body */
+  --fg-strong:         var(--color-coolneutral-25);    /* slightly softer body */
+  --fg-neutral:        var(--color-coolneutral-35);    /* secondary text */
+  --fg-alternative:    var(--color-coolneutral-45);    /* tertiary text, subtitles */
+  --fg-assistive:      var(--color-coolneutral-60);    /* placeholders, helpers */
+  --fg-disabled:       var(--color-coolneutral-80);    /* disabled text */
+  --fg-on-color:       var(--color-static-white);      /* on primary surfaces */
+
+  /* Background */
+  --bg-normal:         var(--color-static-white);
+  --bg-elevated:       var(--color-static-white);      /* cards on normal */
+  --bg-alternative:    var(--color-coolneutral-98);    /* page behind cards */
+  --bg-subtle:         var(--color-coolneutral-96);
+  --bg-assistive:      rgba(112, 115, 124, 0.05);      /* hovered fill */
+  --bg-inverse:        var(--color-coolneutral-10);
+  --bg-transparent:    rgba(255, 255, 255, 0.80);      /* sticky chrome */
+
+  /* Line / border */
+  --line-normal:       rgba(112, 115, 124, 0.22);
+  --line-neutral:      rgba(112, 115, 124, 0.16);
+  --line-strong:       rgba(0, 0, 0, 0.12);
+  --line-alternative:  rgba(112, 115, 124, 0.08);
+
+  /* Brand & status */
+  --color-primary:        var(--color-blue-primary);
+  --color-primary-hover:  var(--color-blue-60);
+  --color-primary-press:  var(--color-blue-70);
+  --color-primary-bg:     var(--color-blue-50);
+
+  --color-positive:    var(--color-green);
+  --color-negative:    var(--color-red);
+  --color-cautionary:  var(--color-orange);
+  --color-informative: var(--color-blue-primary);
+
+  /* Shadows */
+  --shadow-emphasize: 0 1px 2px rgba(23,23,23,0.06),
+                      0 4px 12px rgba(23,23,23,0.07);
+  --shadow-overlay:   0 2px 6px rgba(0,0,0,0.08),
+                      0 8px 24px rgba(23,23,23,0.10);
+  --shadow-strong:    0 4px 16px rgba(23,23,23,0.12),
+                      0 12px 32px rgba(23,23,23,0.08);
+
+  /* Radii */
+  --radius-2:      2px;
+  --radius-4:      4px;
+  --radius-8:      8px;    /* inputs, medium buttons */
+  --radius-12:     12px;   /* large buttons, small cards */
+  --radius-16:     16px;   /* cards */
+  --radius-20:     20px;
+  --radius-24:     24px;
+  --radius-32:     32px;   /* big cards / sections */
+  --radius-full:   9999px; /* chips, pills, avatars */
+
+  /* Spacing — 4-based */
+  --space-2:   2px;
+  --space-4:   4px;
+  --space-6:   6px;
+  --space-8:   8px;
+  --space-10:  10px;
+  --space-12:  12px;
+  --space-16:  16px;
+  --space-20:  20px;
+  --space-24:  24px;
+  --space-32:  32px;
+  --space-40:  40px;
+  --space-48:  48px;
+  --space-64:  64px;
+  --space-96:  96px;
+  --space-128: 128px;
+
+  /* Durations + easing */
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-out:      cubic-bezier(0, 0, 0.2, 1);
+  --duration-fast:   120ms;
+  --duration-base:   180ms;
+  --duration-slow:   260ms;
+
+  /* ------------------------------------------------------------
+     Typography — semantic roles
+     (size / weight / line-height / letter-spacing)
+     ------------------------------------------------------------ */
+  /* Display — Wanted Sans */
+  --type-display-1:  700 72px/1.16 var(--font-display); /* -0.027em tracking */
+  --type-display-2:  700 56px/1.2  var(--font-display);
+  --type-display-3:  700 48px/1.25 var(--font-display);
+
+  /* Heading — Pretendard Bold */
+  --type-h1: 700 36px/1.34 var(--font-sans);  /* -0.027em */
+  --type-h2: 700 28px/1.36 var(--font-sans);  /* -0.024em */
+  --type-h3: 700 24px/1.42 var(--font-sans);  /* -0.020em */
+  --type-h4: 700 20px/1.45 var(--font-sans);
+  --type-h5: 600 17px/1.47 var(--font-sans);
+
+  /* Body — Pretendard Medium/Regular */
+  --type-body-lg:    500 17px/1.5  var(--font-sans);
+  --type-body:       500 16px/1.5  var(--font-sans);
+  --type-body-reg:   400 16px/1.5  var(--font-sans);
+  --type-body-sm:    500 14px/1.5  var(--font-sans);
+  --type-body-xs:    500 13px/1.46 var(--font-sans);
+
+  /* Label / caption */
+  --type-label-lg:   600 14px/1.42 var(--font-sans);
+  --type-label:      600 12px/1.33 var(--font-sans);
+  --type-caption:    500 12px/1.33 var(--font-sans);
+
+  /* Mono */
+  --type-code:       500 14px/1.45 var(--font-mono);
+  --type-code-sm:    500 12px/1.45 var(--font-mono);
+}
+
+/* ---- Dark-mode semantic overrides ---- */
+[data-theme="dark"] {
+  --fg-primary:     var(--color-static-white);
+  --fg-normal:      #F4F4F5;
+  --fg-strong:      #DBDCDF;
+  --fg-neutral:     #C2C4C8;
+  --fg-alternative: #989BA2;
+  --fg-assistive:   #70737C;
+  --fg-disabled:    #505258;
+
+  --bg-normal:      var(--color-coolneutral-10);
+  --bg-elevated:    var(--color-coolneutral-15);
+  --bg-alternative: var(--color-coolneutral-20);
+  --bg-subtle:      #26272A;
+  --bg-assistive:   rgba(255, 255, 255, 0.06);
+  --bg-inverse:     var(--color-static-white);
+  --bg-transparent: rgba(23, 23, 26, 0.80);
+
+  --line-normal:      rgba(255, 255, 255, 0.16);
+  --line-neutral:     rgba(255, 255, 255, 0.10);
+  --line-strong:      rgba(255, 255, 255, 0.22);
+  --line-alternative: rgba(255, 255, 255, 0.06);
+
+  --color-primary-bg: rgba(0, 102, 255, 0.16);
+}
+
+/* ---- Baseline element styling (opt-in: add class `wds` to your root) ---- */
+.wds, .wds * { box-sizing: border-box; }
+
+.wds {
+  font: var(--type-body);
+  color: var(--fg-normal);
+  background: var(--bg-normal);
+  letter-spacing: 0.006em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wds h1 { font: var(--type-h1); letter-spacing: -0.027em; color: var(--fg-primary); margin: 0; }
+.wds h2 { font: var(--type-h2); letter-spacing: -0.024em; color: var(--fg-primary); margin: 0; }
+.wds h3 { font: var(--type-h3); letter-spacing: -0.02em;  color: var(--fg-primary); margin: 0; }
+.wds h4 { font: var(--type-h4); color: var(--fg-primary); margin: 0; }
+.wds h5 { font: var(--type-h5); color: var(--fg-primary); margin: 0; }
+.wds p  { font: var(--type-body); color: var(--fg-normal); margin: 0; }
+.wds small, .wds .caption { font: var(--type-caption); color: var(--fg-alternative); }
+.wds code, .wds pre       { font: var(--type-code); color: var(--fg-strong); }

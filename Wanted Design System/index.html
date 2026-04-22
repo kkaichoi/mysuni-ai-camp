@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Wanted Design System</title>
+  <link rel="stylesheet" href="colors_and_type.css" />
+  <style>
+    html, body { margin: 0; padding: 0; background: var(--color-coolneutral-98); }
+    body { font-family: var(--font-sans); color: var(--fg-normal); }
+    .wrap { max-width: 960px; margin: 0 auto; padding: 64px 32px 96px; }
+    .eyebrow { font: var(--type-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-alternative); margin: 0 0 12px; }
+    h1 { font: 700 56px/1.1 var(--font-display); letter-spacing: -0.03em; margin: 0 0 16px; color: var(--fg-primary);}
+    .lede { font: var(--type-body-lg); color: var(--fg-alternative); max-width: 640px; margin: 0 0 48px; }
+    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+    .card {
+      background: var(--bg-elevated);
+      border: 1px solid var(--line-normal);
+      border-radius: var(--radius-20);
+      padding: 28px;
+      text-decoration: none;
+      color: inherit;
+      transition: transform var(--duration-base) var(--ease-standard),
+                  box-shadow var(--duration-base) var(--ease-standard),
+                  border-color var(--duration-base) var(--ease-standard);
+    }
+    .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-emphasize); border-color: rgba(112,115,124,0.3); }
+    .card h3 { font: var(--type-h4); color: var(--fg-primary); margin: 0 0 6px; }
+    .card p { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0; }
+    .card .tag { display: inline-block; font: var(--type-caption); color: var(--fg-alternative); background: var(--bg-subtle); padding: 2px 8px; border-radius: var(--radius-full); margin-bottom: 12px; }
+    .note { margin-top: 64px; padding: 24px; background: var(--bg-subtle); border-radius: var(--radius-16); font: var(--type-body-sm); color: var(--fg-alternative); }
+    .note b { color: var(--fg-normal); font-weight: 600; }
+    .footer { margin-top: 48px; padding-top: 32px; border-top: 1px solid var(--line-normal); font: var(--type-caption); color: var(--fg-assistive); }
+  </style>
+</head>
+<body class="wds">
+  <div class="wrap">
+    <p class="eyebrow">Wanted Design System · Community</p>
+    <h1>Design System</h1>
+    <p class="lede">A neutral, Korean-clean system for career products — extracted from the Wanted Design System (Community) Figma file. Bilingual KR/EN, black-and-white dominant, one strong primary blue, icon-led.</p>
+
+    <div class="grid">
+      <a class="card" href="preview/colors.html" target="_blank">
+        <span class="tag">Colors</span>
+        <h3>Color system</h3>
+        <p>Atomic scale plus foreground / background / line semantic roles, light and dark.</p>
+      </a>
+      <a class="card" href="preview/typography.html" target="_blank">
+        <span class="tag">Type</span>
+        <h3>Typography</h3>
+        <p>Wanted Sans display + Pretendard JP body. Display → heading → body → label.</p>
+      </a>
+      <a class="card" href="preview/spacing.html" target="_blank">
+        <span class="tag">Spacing</span>
+        <h3>Spacing, radii, shadows</h3>
+        <p>4-based spacing, a ten-step radius set, two shadow families.</p>
+      </a>
+      <a class="card" href="preview/iconography.html" target="_blank">
+        <span class="tag">Brand</span>
+        <h3>Iconography</h3>
+        <p>65 icons on a 24px grid plus sub-brand logotypes and social marks.</p>
+      </a>
+      <a class="card" href="preview/buttons.html" target="_blank">
+        <span class="tag">Components</span>
+        <h3>Buttons &amp; chips</h3>
+        <p>Primary / Secondary / Assistive in three sizes, plus chips and toggles.</p>
+      </a>
+      <a class="card" href="preview/forms.html" target="_blank">
+        <span class="tag">Components</span>
+        <h3>Inputs &amp; forms</h3>
+        <p>Text fields, selects, checkboxes, radios, switches, focus + error states.</p>
+      </a>
+      <a class="card" href="preview/cards.html" target="_blank">
+        <span class="tag">Components</span>
+        <h3>Cards, badges &amp; avatars</h3>
+        <p>Job card, company card, status badges, tags, avatars.</p>
+      </a>
+      <a class="card" href="ui_kits/wanted/index.html" target="_blank">
+        <span class="tag">UI Kit</span>
+        <h3>Wanted product UI</h3>
+        <p>A job-discovery surface using the full system — nav, filters, cards, detail.</p>
+      </a>
+    </div>
+
+    <div class="note">
+      <b>A few honest flags.</b> Fonts: Wanted Sans is falling back to system display because the library ships the .fig only (no webfont file). Pretendard is loaded from CDN. A handful of icons (search, check, play, arrows, chevrons) live inline in the Figma pseudocode rather than external SVG — they're reconstructed from the same path data in the UI kit. Product screens for sub-brands (Space, Gigs, Agent, LaaS) are not rendered — this file is the core system + one representative product surface.
+    </div>
+
+    <div class="footer">
+      Source: <i>Wanted Design System (Community)</i>, Wanted Lab · CC BY 4.0 · Recreated from Figma library only.
+    </div>
+  </div>
+</body>
+</html>

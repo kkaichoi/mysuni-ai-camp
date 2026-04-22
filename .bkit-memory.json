@@ -1,0 +1,39 @@
+{
+  "feature": "course-result-dashboard",
+  "phase": "do",
+  "level": "dynamic",
+  "startedAt": "2026-04-22T00:00:00Z",
+  "updatedAt": "2026-04-22T14:27:00Z",
+  "documents": {
+    "prd": "docs/00-pm/course-result-dashboard.prd.md",
+    "plan": "docs/01-plan/features/course-result-dashboard.plan.md",
+    "design": "docs/02-design/features/course-result-dashboard.design.md"
+  },
+  "implementation": {
+    "status": "complete",
+    "buildStatus": "success",
+    "files": [
+      "src/types/dashboard.ts",
+      "src/lib/db/dashboard.ts",
+      "src/lib/parsers/csvParser.ts",
+      "src/lib/parsers/excelParser.ts",
+      "src/components/dashboard/CourseSelector.tsx",
+      "src/components/dashboard/SessionTabs.tsx",
+      "src/components/dashboard/SummaryCards.tsx",
+      "src/components/dashboard/QuantitativeSection.tsx",
+      "src/components/dashboard/QualitativeSection.tsx",
+      "src/components/dashboard/CategoryChart.tsx",
+      "src/components/upload/FileUploader.tsx",
+      "src/components/upload/ColumnMapper.tsx",
+      "src/app/dashboard/page.tsx",
+      "src/app/upload/page.tsx",
+      "src/app/api/analyze/route.ts",
+      "src/app/api/upload/route.ts",
+      "supabase/migrations/20260422000001_dashboard_tables.sql"
+    ],
+    "pendingActions": [
+      "ANTHROPIC_API_KEY를 .env.local에 추가",
+      "supabase db push로 마이그레이션 적용"
+    ]
+  }
+}

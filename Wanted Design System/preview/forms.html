@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><title>Forms — Wanted DS</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin:0; background: var(--bg-alternative); }
+  body { font-family: var(--font-sans); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 56px 40px 96px; }
+  .eyebrow { font: var(--type-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-alternative); margin: 0 0 8px; }
+  h1 { font: 700 40px/1.2 var(--font-display); letter-spacing: -0.025em; margin: 0 0 8px; color: var(--fg-primary); }
+  .lede { font: var(--type-body-lg); color: var(--fg-alternative); max-width: 720px; margin: 0 0 48px; }
+  section { background: var(--bg-elevated); border: 1px solid var(--line-normal); border-radius: var(--radius-20); padding: 32px; margin-bottom: 24px; }
+  section h2 { font: var(--type-h3); color: var(--fg-primary); margin: 0 0 4px; }
+  section .sub { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0 0 24px; }
+  .two { display:grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  .field { display:flex; flex-direction:column; gap: 6px; margin-bottom: 16px; }
+  .label { font: var(--type-label-lg); color: var(--fg-normal); }
+  .label .req { color: #FF4242; margin-left: 2px; }
+  .hint { font: var(--type-caption); color: var(--fg-alternative); }
+  .err { font: var(--type-caption); color: #FF4242; display:flex; gap:4px; align-items:center; }
+
+  .input, .select, .textarea {
+    font: var(--type-body); color: var(--fg-normal); background: #fff;
+    border: 1px solid rgba(112,115,124,0.32); border-radius: 8px;
+    padding: 12px 14px; outline: 0; width: 100%;
+    transition: border-color 120ms, box-shadow 120ms;
+  }
+  .input:focus, .select:focus, .textarea:focus { border-color: #0066FF; box-shadow: 0 0 0 3px rgba(0,102,255,0.15); }
+  .input::placeholder { color: var(--fg-assistive); }
+  .input.error { border-color: #FF4242; }
+  .input.error:focus { box-shadow: 0 0 0 3px rgba(255,66,66,0.15); }
+  .input:disabled { background: #F7F7F8; color: #989BA2; cursor: not-allowed; }
+  .textarea { min-height: 120px; resize: vertical; font: var(--type-body); }
+  .select { appearance: none; background-image: url("../assets/icons/chat.svg"); background-repeat:no-repeat; background-position: right 12px center; padding-right: 40px; }
+
+  .input-wrap { position: relative; display:flex; align-items:center; }
+  .input-wrap .lead, .input-wrap .trail { position: absolute; width: 20px; height: 20px; color: var(--fg-alternative); pointer-events: none; }
+  .input-wrap .lead { left: 14px; }
+  .input-wrap .trail { right: 14px; }
+  .input-wrap .has-lead { padding-left: 44px; }
+  .input-wrap .has-trail { padding-right: 44px; }
+
+  .check {
+    display:inline-flex; align-items:center; gap: 10px; cursor:pointer; font: var(--type-body);
+  }
+  .check input { accent-color: #0066FF; width: 20px; height: 20px; }
+
+  .switch { position: relative; width: 44px; height: 26px; background: #DBDCDF; border-radius: 9999px; cursor:pointer; transition: background 150ms; }
+  .switch::after { content:""; position:absolute; top: 3px; left: 3px; width: 20px; height: 20px; background:#fff; border-radius: 9999px; transition: transform 150ms; box-shadow: 0 1px 2px rgba(0,0,0,0.12); }
+  .switch.on { background: #0066FF; }
+  .switch.on::after { transform: translateX(18px); }
+
+  .slider {
+    appearance: none; width: 100%; height: 4px; background: #DBDCDF; border-radius: 9999px; outline: 0;
+  }
+  .slider::-webkit-slider-thumb { appearance: none; width: 20px; height: 20px; background: #fff; border: 1px solid rgba(0,0,0,0.12); border-radius:9999px; box-shadow: 0 2px 6px rgba(0,0,0,0.15); cursor: pointer; }
+
+  .form-card { border: 1px solid var(--line-normal); border-radius: 16px; padding: 24px; background: #fff; }
+  .form-card h3 { font: var(--type-h4); margin: 0 0 16px; color: var(--fg-primary); }
+</style>
+</head>
+<body class="wds">
+<div class="wrap">
+<p class="eyebrow">Components · Form</p>
+<h1>Inputs &amp; forms</h1>
+<p class="lede">8px radius, hairline border that goes blue on focus with a 3px blue tint halo. One primary state, one error state, a disabled state — that's all.</p>
+
+<section>
+  <h2>Text inputs</h2>
+  <p class="sub">Single-line text, with and without leading or trailing icons. States stack vertically.</p>
+
+  <div class="two">
+    <div>
+      <div class="field">
+        <label class="label">Work email</label>
+        <input class="input" placeholder="you@company.com" value="hana@wanted.co.kr" />
+        <span class="hint">We'll use this to verify your employer.</span>
+      </div>
+
+      <div class="field">
+        <label class="label">Full name<span class="req">*</span></label>
+        <div class="input-wrap">
+          <img class="lead" src="../assets/icons/person.svg"/>
+          <input class="input has-lead" placeholder="홍길동" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="label">Desired role</label>
+        <div class="input-wrap">
+          <img class="lead" style="filter:none" src="../assets/icons/business-bag.svg"/>
+          <img class="trail" src="../assets/icons/close.svg"/>
+          <input class="input has-lead has-trail" value="Senior Product Designer"/>
+        </div>
+      </div>
+    </div>
+
+    <div>
+      <div class="field">
+        <label class="label">Password<span class="req">*</span></label>
+        <input class="input error" value="12345" type="text"/>
+        <span class="err"><img src="../assets/icons/circle-exclamation.svg" style="width:14px;height:14px;filter:invert(32%) sepia(79%) saturate(2500%) hue-rotate(335deg) brightness(98%)"/> 8자 이상, 영문·숫자·특수문자를 포함해 주세요.</span>
+      </div>
+
+      <div class="field">
+        <label class="label">Phone</label>
+        <input class="input" disabled value="010-****-1234" />
+        <span class="hint">Verified · cannot be changed.</span>
+      </div>
+
+      <div class="field">
+        <label class="label">Notes to recruiter</label>
+        <textarea class="textarea" placeholder="원하는 업무, 근무지, 기술 스택을 자유롭게 적어 주세요."></textarea>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>Choice</h2>
+  <div class="two">
+    <div class="form-card">
+      <h3>Employment type</h3>
+      <div style="display:flex; flex-direction:column; gap: 12px;">
+        <label class="check"><input type="radio" name="emp" checked/> 정규직 · Full-time</label>
+        <label class="check"><input type="radio" name="emp"/> 계약직 · Contract</label>
+        <label class="check"><input type="radio" name="emp"/> 프리랜서 · Freelance</label>
+        <label class="check"><input type="radio" name="emp"/> 인턴 · Intern</label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Stacks you're fluent in</h3>
+      <div style="display:flex; flex-direction:column; gap: 12px;">
+        <label class="check"><input type="checkbox" checked/> Figma</label>
+        <label class="check"><input type="checkbox" checked/> Design systems</label>
+        <label class="check"><input type="checkbox"/> React / React Native</label>
+        <label class="check"><input type="checkbox"/> Motion &amp; prototyping</label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Notifications</h3>
+      <div style="display:flex; flex-direction:column; gap: 16px;">
+        <label style="display:flex;align-items:center;justify-content:space-between;">
+          <span>새로운 매칭 알림</span>
+          <span class="switch on" onclick="this.classList.toggle('on')"></span>
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;">
+          <span>회사 소식 주간 요약</span>
+          <span class="switch on" onclick="this.classList.toggle('on')"></span>
+        </label>
+        <label style="display:flex;align-items:center;justify-content:space-between;">
+          <span>프로모션 이메일</span>
+          <span class="switch" onclick="this.classList.toggle('on')"></span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-card">
+      <h3>Expected salary</h3>
+      <input class="slider" type="range" min="30" max="180" value="85" oninput="document.getElementById('rv').innerText = this.value"/>
+      <div style="display:flex;justify-content:space-between;margin-top:10px;font:var(--type-body-sm);color:var(--fg-alternative);">
+        <span>3,000만원</span>
+        <span id="rv" style="color:var(--fg-primary);font-weight:700">85</span><span>백만원 +</span>
+        <span>1억 8천</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>

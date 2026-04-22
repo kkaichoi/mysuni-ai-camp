@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><title>Iconography — Wanted DS</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin:0; background: var(--bg-alternative); }
+  body { font-family: var(--font-sans); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+  .eyebrow { font: var(--type-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-alternative); margin: 0 0 8px; }
+  h1 { font: 700 40px/1.2 var(--font-display); letter-spacing: -0.025em; margin: 0 0 8px; color: var(--fg-primary); }
+  .lede { font: var(--type-body-lg); color: var(--fg-alternative); max-width: 720px; margin: 0 0 48px; }
+  section { background: var(--bg-elevated); border: 1px solid var(--line-normal); border-radius: var(--radius-20); padding: 32px; margin-bottom: 24px; }
+  section h2 { font: var(--type-h3); color: var(--fg-primary); margin: 0 0 4px; }
+  section .sub { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0 0 24px; }
+
+  .logos { display:grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .logo-card { background: var(--bg-subtle); border-radius: var(--radius-16); padding: 32px 24px; display:flex; align-items:center; justify-content:center; min-height:120px; color: var(--fg-primary); }
+  .logo-card img { max-height: 36px; width:auto; }
+  .logo-row { display:grid; grid-template-columns: 1fr 1fr 1fr 1fr 1fr; gap: 12px; align-items:center; margin-top: 20px; }
+  .logo-row .c { background: var(--bg-subtle); border-radius: var(--radius-12); height: 80px; display:flex; align-items:center; justify-content:center; color: var(--fg-primary); }
+  .logo-row .c img { max-height: 28px; max-width: 75%; }
+  .logo-row .c.dark { background: var(--color-coolneutral-10); color: #fff; }
+
+  .icons-grid { display:grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+  .icon-cell {
+    background: var(--bg-subtle);
+    border-radius: var(--radius-12);
+    aspect-ratio: 1/1;
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    gap: 8px;
+    color: var(--fg-primary);
+    padding: 8px;
+  }
+  .icon-cell img { width: 24px; height: 24px; }
+  .icon-cell .n { font: var(--type-caption); color: var(--fg-alternative); text-align: center; word-break: break-all; }
+
+  .socials { display:flex; gap: 12px; flex-wrap:wrap; }
+  .social { width: 48px; height: 48px; border-radius: 9999px; background: var(--color-coolneutral-10); color: #fff; display:flex; align-items:center; justify-content:center; }
+  .social img { width: 22px; height: 22px; }
+
+  .brand-tone { display:grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+  .tone { padding: 16px; border-radius: var(--radius-12); background: var(--bg-subtle); color: var(--fg-primary); display:flex; align-items:center; gap: 10px; }
+  .tone .dot { width: 8px; height: 8px; border-radius: 9999px; }
+</style>
+</head>
+<body class="wds">
+<div class="wrap">
+<p class="eyebrow">Foundation · Brand + Icons</p>
+<h1>Iconography</h1>
+<p class="lede">One custom icon set on a 24px grid. Monochrome. Every icon takes its color from <code>currentColor</code>. Sub-brand logotypes are share the "Wanted" parent mark and add a suffix.</p>
+
+<section>
+  <h2>Logo family</h2>
+  <p class="sub">Five logotypes derived from the parent mark. Hold clearspace equal to the x-height.</p>
+  <div class="logos">
+    <div class="logo-card"><img src="../assets/logos/wanted-logotype.svg" alt="Wanted"/></div>
+    <div class="logo-card"><img src="../assets/logos/wanted-symbol.svg" alt="Wanted symbol"/></div>
+  </div>
+  <div class="logo-row">
+    <div class="c"><img src="../assets/logos/wanted-gigs-logotype.svg" alt="Wanted Gigs"/></div>
+    <div class="c"><img src="../assets/logos/wanted-space-logotype.svg" alt="Wanted Space"/></div>
+    <div class="c"><img src="../assets/logos/wanted-agent-logotype.svg" alt="Wanted Agent"/></div>
+    <div class="c dark"><img src="../assets/logos/wanted-logotype.svg" alt="Wanted on dark"/></div>
+    <div class="c" style="background:#0066FF;color:#fff"><img src="../assets/logos/wanted-logotype.svg" alt="Wanted on blue"/></div>
+  </div>
+</section>
+
+<section>
+  <h2>Icon set (65)</h2>
+  <p class="sub">24×24 viewBox, flat geometric, stroke-aware. Both outline and fill variants live side-by-side.</p>
+  <div class="icons-grid" id="iconGrid"></div>
+</section>
+
+<section>
+  <h2>Social &amp; auth</h2>
+  <p class="sub">Used at 20–24px in footers and login flows.</p>
+  <div class="socials">
+    <div class="social"><img src="../assets/icons/logo-apple.svg" alt="Apple"/></div>
+    <div class="social" style="background:#fff;color:#0A66C2;border:1px solid var(--line-normal)"><img src="../assets/icons/logo-linkedin.svg" alt="LinkedIn"/></div>
+    <div class="social" style="background:#1877F2"><img src="../assets/icons/logo-facebook.svg" alt="Facebook"/></div>
+    <div class="social" style="background:#E1306C"><img src="../assets/icons/logo-instagram.svg" alt="Instagram"/></div>
+    <div class="social" style="background:#FF0000"><img src="../assets/icons/logo-youtube.svg" alt="YouTube"/></div>
+    <div class="social" style="background:#03C75A"><img src="../assets/icons/logo-naver-blog.svg" alt="Naver Blog"/></div>
+  </div>
+</section>
+
+<section>
+  <h2>Color on icons</h2>
+  <p class="sub">Icons inherit <code>color</code>. Four recurring tones:</p>
+  <div class="brand-tone">
+    <div class="tone"><img src="../assets/icons/bell.svg" style="width:20px;height:20px"/>fg-primary · #000</div>
+    <div class="tone" style="color:#0066FF"><img src="../assets/icons/bell.svg" style="width:20px;height:20px"/>color-primary · #0066FF</div>
+    <div class="tone" style="color:#70737C"><img src="../assets/icons/bell.svg" style="width:20px;height:20px"/>fg-alternative · #70737C</div>
+    <div class="tone" style="background:#17171A;color:#fff"><img src="../assets/icons/bell.svg" style="width:20px;height:20px"/>on-inverse · #fff</div>
+    <div class="tone" style="color:#FF4242"><img src="../assets/icons/bell.svg" style="width:20px;height:20px"/>negative · #FF4242</div>
+    <div class="tone" style="color:#00BF40"><img src="../assets/icons/bell.svg" style="width:20px;height:20px"/>positive · #00BF40</div>
+  </div>
+</section>
+</div>
+
+<script>
+const ICONS = ["bell","bell-fill","bookmark","bookmark-fill","bubble","bubble-fill","heart","heart-fill","star","star-fill","home","home-fill","person","person-fill","circle-check","circle-close","circle-info","circle-plus","circle-question","circle-exclamation","calendar","calendar-person","clock","coins","company","compass","copy","crown","document","document-text","download","upload","external-link","eye","eye-slash","face-smile","filter","image","link","location","magic-wand","mail","moon","sun","pause","setting","share","sparkle","tag","trash","video","write","chat","business-bag","attachment","camera","book","agent","close"];
+const grid = document.getElementById('iconGrid');
+ICONS.forEach(n => {
+  const d = document.createElement('div'); d.className='icon-cell';
+  d.innerHTML = `<img src="../assets/icons/${n}.svg" alt="${n}" onerror="this.style.opacity=0.2"/><div class="n">${n}</div>`;
+  grid.appendChild(d);
+});
+</script>
+</body>
+</html>

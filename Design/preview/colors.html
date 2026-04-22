@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/><title>Colors — Wanted DS</title>
+<link rel="stylesheet" href="../colors_and_type.css"/>
+<style>
+  html, body { margin: 0; padding: 0; background: var(--bg-alternative); }
+  body { font-family: var(--font-sans); }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 56px 40px 96px; }
+  h1 { font: 700 40px/1.2 var(--font-display); letter-spacing: -0.025em; margin: 0 0 8px; color: var(--fg-primary); }
+  .eyebrow { font: var(--type-label); letter-spacing: 0.12em; text-transform: uppercase; color: var(--fg-alternative); margin: 0 0 8px; }
+  p.lede { font: var(--type-body-lg); color: var(--fg-alternative); max-width: 720px; margin: 0 0 48px; }
+  section { margin-bottom: 56px; }
+  h2 { font: var(--type-h3); color: var(--fg-primary); margin: 0 0 4px; }
+  .sub { font: var(--type-body-sm); color: var(--fg-alternative); margin: 0 0 20px; }
+  .scale { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; }
+  .swatch {
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-normal);
+    border-radius: var(--radius-12);
+    overflow: hidden;
+  }
+  .swatch .chip { aspect-ratio: 1.7 / 1; border-bottom: 1px solid var(--line-alternative); }
+  .swatch .meta { padding: 10px 12px 12px; }
+  .swatch .name { font: var(--type-label-lg); color: var(--fg-normal); }
+  .swatch .hex  { font: var(--type-code-sm); color: var(--fg-alternative); margin-top: 2px; }
+
+  .semantic { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .srow {
+    display: grid; grid-template-columns: 80px 1fr auto; gap: 16px;
+    align-items: center;
+    padding: 14px 16px;
+    background: var(--bg-elevated);
+    border: 1px solid var(--line-normal);
+    border-radius: var(--radius-12);
+  }
+  .srow .dot { width: 64px; height: 40px; border-radius: var(--radius-8); border: 1px solid var(--line-alternative); }
+  .srow .lbl { font: var(--type-label-lg); color: var(--fg-normal); }
+  .srow .desc { font: var(--type-caption); color: var(--fg-alternative); margin-top: 2px; }
+  .srow .val { font: var(--type-code-sm); color: var(--fg-alternative); }
+
+  .duo {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 20px;
+    background: var(--bg-elevated);
+    border-radius: var(--radius-20);
+    overflow: hidden;
+    border: 1px solid var(--line-normal);
+  }
+  .duo .pane { padding: 28px; }
+  .duo .pane.dark { background: var(--color-coolneutral-10); color: #fff; }
+  .duo h3 { font: var(--type-h4); margin: 0 0 4px; color: inherit; }
+  .duo .pane.dark h3, .duo .pane.dark .sub-dark { color: #fff; }
+  .duo .sub-dark { font: var(--type-body-sm); color: #989BA2; margin: 0 0 16px; }
+  .duo .sub-light{ font: var(--type-body-sm); color: var(--fg-alternative); margin: 0 0 16px; }
+  .usage-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+  .pill { padding: 4px 10px; border-radius: 9999px; font: var(--type-label); }
+</style>
+</head>
+<body class="wds">
+<div class="wrap">
+<p class="eyebrow">Foundation · Color</p>
+<h1>Color system</h1>
+<p class="lede">A 12-step cool-neutral scale does most of the work. One primary blue is the only call-to-action color; purple, red, green, teal sit on the bench for status and sub-brand accents.</p>
+
+<section>
+  <h2>Cool neutral</h2>
+  <p class="sub">The backbone of the system. Every text and border role resolves to one of these.</p>
+  <div class="scale">
+    <div class="swatch"><div class="chip" style="background:#FAFAFA"></div><div class="meta"><div class="name">coolneutral-99</div><div class="hex">#FAFAFA</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#F7F7F8"></div><div class="meta"><div class="name">coolneutral-98</div><div class="hex">#F7F7F8</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#F4F4F5"></div><div class="meta"><div class="name">coolneutral-96</div><div class="hex">#F4F4F5</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#EFEFF0"></div><div class="meta"><div class="name">coolneutral-94</div><div class="hex">#EFEFF0</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#DBDCDF"></div><div class="meta"><div class="name">coolneutral-90</div><div class="hex">#DBDCDF</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#C2C4C8"></div><div class="meta"><div class="name">coolneutral-80</div><div class="hex">#C2C4C8</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#AEB0B6"></div><div class="meta"><div class="name">coolneutral-70</div><div class="hex">#AEB0B6</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#989BA2"></div><div class="meta"><div class="name">coolneutral-60</div><div class="hex">#989BA2</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#70737C"></div><div class="meta"><div class="name">coolneutral-45</div><div class="hex">#70737C</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#505258"></div><div class="meta"><div class="name">coolneutral-35</div><div class="hex">#505258</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#2E2F33"></div><div class="meta"><div class="name">coolneutral-20</div><div class="hex">#2E2F33</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#17171A"></div><div class="meta"><div class="name">coolneutral-10</div><div class="hex">#17171A</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Primary — Wanted Blue</h2>
+  <p class="sub">`#0066FF` is the single call-to-action color. Hover darkens, pressed darkens more, never inverts.</p>
+  <div class="scale" style="grid-template-columns: repeat(6, 1fr);">
+    <div class="swatch"><div class="chip" style="background:#EAF2FE"></div><div class="meta"><div class="name">blue-50</div><div class="hex">#EAF2FE</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#C2DBFE"></div><div class="meta"><div class="name">blue-40</div><div class="hex">#C2DBFE</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#3385FF"></div><div class="meta"><div class="name">blue-30</div><div class="hex">#3385FF</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#0066FF"></div><div class="meta"><div class="name">blue-primary</div><div class="hex">#0066FF</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#005EEB"></div><div class="meta"><div class="name">blue-60</div><div class="hex">#005EEB</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#0046B2"></div><div class="meta"><div class="name">blue-70</div><div class="hex">#0046B2</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Accent &amp; status</h2>
+  <p class="sub">Used at low density — badges, tags, sub-brand markers, status dots.</p>
+  <div class="scale" style="grid-template-columns: repeat(6, 1fr);">
+    <div class="swatch"><div class="chip" style="background:#9747FF"></div><div class="meta"><div class="name">purple</div><div class="hex">#9747FF</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#6541F2"></div><div class="meta"><div class="name">violet</div><div class="hex">#6541F2</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#0098B2"></div><div class="meta"><div class="name">teal</div><div class="hex">#0098B2</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#00BF40"></div><div class="meta"><div class="name">green · positive</div><div class="hex">#00BF40</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#FF4242"></div><div class="meta"><div class="name">red · negative</div><div class="hex">#FF4242</div></div></div>
+    <div class="swatch"><div class="chip" style="background:#FF7A00"></div><div class="meta"><div class="name">orange · caution</div><div class="hex">#FF7A00</div></div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Semantic roles — light</h2>
+  <p class="sub">What you actually reach for when building UI. Roles resolve to atoms and flip cleanly for dark mode.</p>
+  <div class="semantic">
+    <div class="srow"><div class="dot" style="background:#000"></div><div><div class="lbl">fg-primary</div><div class="desc">Headings, key labels, emphasis</div></div><div class="val">#000</div></div>
+    <div class="srow"><div class="dot" style="background:#17171A"></div><div><div class="lbl">fg-normal</div><div class="desc">Default body text</div></div><div class="val">#17171A</div></div>
+    <div class="srow"><div class="dot" style="background:#37383C"></div><div><div class="lbl">fg-strong</div><div class="desc">Slightly softer body</div></div><div class="val">#37383C</div></div>
+    <div class="srow"><div class="dot" style="background:#505258"></div><div><div class="lbl">fg-neutral</div><div class="desc">Secondary text</div></div><div class="val">#505258</div></div>
+    <div class="srow"><div class="dot" style="background:#70737C"></div><div><div class="lbl">fg-alternative</div><div class="desc">Tertiary, subtitles</div></div><div class="val">#70737C</div></div>
+    <div class="srow"><div class="dot" style="background:#989BA2"></div><div><div class="lbl">fg-assistive</div><div class="desc">Placeholders, helpers</div></div><div class="val">#989BA2</div></div>
+    <div class="srow"><div class="dot" style="background:#FFFFFF;border-color:#DBDCDF"></div><div><div class="lbl">bg-normal</div><div class="desc">Default page surface</div></div><div class="val">#FFFFFF</div></div>
+    <div class="srow"><div class="dot" style="background:#F7F7F8"></div><div><div class="lbl">bg-alternative</div><div class="desc">Page behind cards</div></div><div class="val">#F7F7F8</div></div>
+    <div class="srow"><div class="dot" style="background:rgba(112,115,124,0.22);border:1px dashed #70737C"></div><div><div class="lbl">line-normal</div><div class="desc">Hairline borders on white</div></div><div class="val">r/22%</div></div>
+    <div class="srow"><div class="dot" style="background:#0066FF"></div><div><div class="lbl">color-primary</div><div class="desc">All CTAs &amp; active states</div></div><div class="val">#0066FF</div></div>
+  </div>
+</section>
+
+<section>
+  <h2>Light / dark parity</h2>
+  <p class="sub">Semantic roles flip together; nothing changes in your component code.</p>
+  <div class="duo">
+    <div class="pane">
+      <h3>Light</h3>
+      <p class="sub-light">Default surface, near-black text, blue primary.</p>
+      <button style="font:var(--type-label-lg); color:#fff; background:#0066FF; border:0; padding:10px 18px; border-radius:12px; cursor:pointer;">Apply now</button>
+      <button style="font:var(--type-label-lg); color:#17171A; background:#F4F4F5; border:0; padding:10px 18px; border-radius:12px; margin-left:8px; cursor:pointer;">Save job</button>
+      <div class="usage-row">
+        <span class="pill" style="background:#EAF2FE;color:#0046B2">Hiring</span>
+        <span class="pill" style="background:#F0ECFE;color:#6541F2">AI Agent</span>
+        <span class="pill" style="background:rgba(0,191,64,0.12);color:#007826">Active</span>
+        <span class="pill" style="background:rgba(255,66,66,0.12);color:#CC2222">Urgent</span>
+      </div>
+    </div>
+    <div class="pane dark">
+      <h3>Dark</h3>
+      <p class="sub-dark">Near-black surface, near-white text, primary blue holds.</p>
+      <button style="font:var(--type-label-lg); color:#fff; background:#0066FF; border:0; padding:10px 18px; border-radius:12px; cursor:pointer;">Apply now</button>
+      <button style="font:var(--type-label-lg); color:#F4F4F5; background:#2E2F33; border:0; padding:10px 18px; border-radius:12px; margin-left:8px; cursor:pointer;">Save job</button>
+      <div class="usage-row">
+        <span class="pill" style="background:rgba(0,102,255,0.18);color:#C2DBFE">Hiring</span>
+        <span class="pill" style="background:rgba(151,71,255,0.18);color:#D7C6FE">AI Agent</span>
+        <span class="pill" style="background:rgba(0,191,64,0.18);color:#8FEBB0">Active</span>
+        <span class="pill" style="background:rgba(255,66,66,0.18);color:#FFB0B0">Urgent</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+</div>
+</body>
+</html>
